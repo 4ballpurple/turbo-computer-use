@@ -1,0 +1,4 @@
+# Only for the Paint demo (analyse_image.py, ressemblance.py). tableau_web.py uses the standard library only.
+numpy
+pillow
+scipy

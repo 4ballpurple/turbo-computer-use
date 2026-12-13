@@ -1,0 +1,26 @@
+task_id,task,run,seconds,tool_calls,tokens,screenshots,note
+A1,Tomorrow's weather on Google,without,111.7,7,8257,2,
+A1,Tomorrow's weather on Google,with,27.2,5,4619,2,
+A2,Play a channel's most viewed video,without,49.4,15,15521,7,
+A2,Play a channel's most viewed video,with,36.5,6,4254,1,
+A3,Car vs transit time on Google Maps,without,33.8,10,9296,3,
+A3,Car vs transit time on Google Maps,with,19.6,3,2643,0,
+A4,Compare a price on two shops,without,110.8,26,22814,10,
+A4,Compare a price on two shops,with,38.3,10,11374,1,
+A5,Fill in and send a web form,without,41.0,13,11020,3,
+A5,Fill in and send a web form,with,36.6,5,5062,0,
+B1,Write a shopping list to a text file,without,48.1,8,,3,token count lost (context compaction)
+B1,Write a shopping list to a text file,with,0.1,1,300,0,approximate token count
+B2,Chained calculation in Calculator,without,75.0,8,8619,4,about 75 s (a pause was excluded)
+B2,Chained calculation in Calculator,with,32.1,3,3665,0,
+B6,Crop an image to a square,without,46.7,9,11104,2,
+B6,Crop an image to a square,with,0.1,1,400,0,approximate token count
+C1,Copy a web table to a CSV file,without,23.3,6,12354,2,
+C1,Copy a web table to a CSV file,with,33.3,4,3253,0,
+C4,Summarize a web page into a text file,without,24.6,7,9812,3,
+C4,Summarize a web page into a text file,with,17.5,3,4192,0,
+B4,Sort 30 files into folders by type,without,,0,,0,"not feasible: File Explorer is click-only for computer use (no typing, no drag and drop)"
+B4,Sort 30 files into folders by type,with,0.2,1,400,0,one PowerShell command; approximate token count
+B2,Chained calculation in Calculator,with (v2),9.4,1,1382,0,uia.ps1 -Lancer -Steps (AutomationIds) -Lire: one command
+C1,Copy a web table to a CSV file,with (v2),7.9,1,1836,0,"tableau_web.py, no browser; identical CSV"
+A4,Compare a price on two shops,with (v2),136.0,6,15948,0,regression: the price extractor was debugged three times during the task

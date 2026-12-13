@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 132" width="920" height="132" role="img" aria-labelledby="t d">
+<title id="t">Turbo Computer Use: results on 10 everyday tasks</title>
+<desc id="d">Total time: 2.3× faster (564 s → 241 s); Tokens: 2.8× fewer (108.8K → 39.5K); Tool calls: 2.7× fewer (109 → 41); Screenshots: 9.8× fewer (39 → 4).</desc>
+<style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif}.l{font-size:13px;font-weight:600;fill:#666666}.v{font-size:38px;font-weight:600;fill:#191919}.u{font-size:17px;font-weight:500;fill:#191919}.d{font-size:13.5px;fill:#666666}</style>
+<rect x="0.5" y=".5" width="217.0" height="131" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="20.0" y="34" class="l">Total time</text>
+<text x="20.0" y="82"><tspan class="v">2.3×</tspan><tspan class="u" dx="7">faster</tspan></text>
+<text x="20.0" y="111" class="d">564 s → 241 s</text>
+<rect x="234.5" y=".5" width="217.0" height="131" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="254.0" y="34" class="l">Tokens</text>
+<text x="254.0" y="82"><tspan class="v">2.8×</tspan><tspan class="u" dx="7">fewer</tspan></text>
+<text x="254.0" y="111" class="d">108.8K → 39.5K</text>
+<rect x="468.5" y=".5" width="217.0" height="131" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="488.0" y="34" class="l">Tool calls</text>
+<text x="488.0" y="82"><tspan class="v">2.7×</tspan><tspan class="u" dx="7">fewer</tspan></text>
+<text x="488.0" y="111" class="d">109 → 41</text>
+<rect x="702.5" y=".5" width="217.0" height="131" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="722.0" y="34" class="l">Screenshots</text>
+<text x="722.0" y="82"><tspan class="v">9.8×</tspan><tspan class="u" dx="7">fewer</tspan></text>
+<text x="722.0" y="111" class="d">39 → 4</text>
+</svg>
