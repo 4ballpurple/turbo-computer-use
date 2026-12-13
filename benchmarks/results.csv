@@ -21,6 +21,6 @@ C4,Summarize a web page into a text file,without,24.6,7,9812,3,
 C4,Summarize a web page into a text file,with,17.5,3,4192,0,
 B4,Sort 30 files into folders by type,without,,0,,0,"not feasible: File Explorer is click-only for computer use (no typing, no drag and drop)"
 B4,Sort 30 files into folders by type,with,0.2,1,400,0,one PowerShell command; approximate token count
-B2,Chained calculation in Calculator,with (v2),9.4,1,1382,0,uia.ps1 -Lancer -Steps (AutomationIds) -Lire: one command
-C1,Copy a web table to a CSV file,with (v2),7.9,1,1836,0,"tableau_web.py, no browser; identical CSV"
+B2,Chained calculation in Calculator,with (v2),9.4,1,1382,0,uia.ps1 -Launch -Steps (AutomationIds) -Read: one command
+C1,Copy a web table to a CSV file,with (v2),7.9,1,1836,0,"web_table.py, no browser; identical CSV"
 A4,Compare a price on two shops,with (v2),136.0,6,15948,0,regression: the price extractor was debugged three times during the task

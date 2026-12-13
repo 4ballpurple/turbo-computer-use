@@ -39,7 +39,7 @@ What made the difference:
 - **Files and images** (B1, B6, and B4 below): one PowerShell or Python command instead of driving Notepad, Photos or File Explorer with the mouse.
 - **Websites** (A1 to A5, C4): going straight to the right URL, reading the page as text or with a short JavaScript call instead of full-size screenshots, and doing clicks, typing and waits in one `browser_batch`.
 - **Desktop apps** (B2): `uia.ps1` presses the buttons by name and reads the result through UI Automation.
-- **C1 got slower** with the first version: a first JavaScript clean-up of the table cut real letters and had to be redone. `tableau_web.py` replaced it (see below).
+- **C1 got slower** with the first version: a first JavaScript clean-up of the table cut real letters and had to be redone. `web_table.py` replaced it (see below).
 
 ## Other tasks
 
@@ -55,8 +55,8 @@ Skipped: a Gmail draft (A6) and an event created from an email (C2), because no 
 
 | Task | Without | First version | Now | What changed |
 |---|---:|---:|---:|---|
-| B2 · Chained calculation in Calculator | ≈ 75 s | 32.1 s · 3 calls · 3,665 tokens | **9.4 s · 1 call · 1,382 tokens** | `uia.ps1 -Lancer -Steps -Lire`: launch, 21 buttons and the result in one command, using AutomationIds |
-| C1 · Copy a web table to a CSV file | 23.3 s | 33.3 s · 4 calls · 3,253 tokens | **7.9 s · 1 call · 1,836 tokens** | `tableau_web.py`: no browser at all, identical CSV |
+| B2 · Chained calculation in Calculator | ≈ 75 s | 32.1 s · 3 calls · 3,665 tokens | **9.4 s · 1 call · 1,382 tokens** | `uia.ps1 -Launch -Steps -Read`: launch, 21 buttons and the result in one command, using AutomationIds |
+| C1 · Copy a web table to a CSV file | 23.3 s | 33.3 s · 4 calls · 3,253 tokens | **7.9 s · 1 call · 1,836 tokens** | `web_table.py`: no browser at all, identical CSV |
 | A4 · Compare a price on two shops | 110.8 s | 38.3 s · 10 calls · 11,374 tokens | 136.0 s · 6 calls · 15,948 tokens | A worse result: the new JavaScript price reader was fixed three times during the task |
 
 The A4 regression became a rule in `SKILL.md`: never tune a page reader during a real task; if the tested reader is not enough, fall back to `find` or one reduced screenshot.
@@ -79,6 +79,6 @@ The timed landscape run used an earlier shape analysis that missed triangles: th
 
 Pixel match barely moves because the circles covered about the same area; what changed is the shapes.
 
-Drawing alone, once `analyse_image.py` and `dessine.ps1` existed: 9 strokes in 8.4 s for 91.6% pixel match, against 52 actions and about 40 s by eye for 86%.
+Drawing alone, once `analyze_image.py` and `draw.ps1` existed: 9 strokes in 8.4 s for 91.6% pixel match, against 52 actions and about 40 s by eye for 86%.
 
-Pixel match is measured by `ressemblance.py`: the share of pixels whose color is close to the reference (RGB distance under 50), on the same square crop of both images.
+Pixel match is measured by `similarity.py`: the share of pixels whose color is close to the reference (RGB distance under 50), on the same square crop of both images.

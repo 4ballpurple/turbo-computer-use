@@ -34,7 +34,7 @@ Ce skill apprend à Claude à prendre le chemin le plus court, dans cet ordre :
 | | Chemin | Exemple |
 |---|---|---|
 | 1 | Un outil dédié | Claude in Chrome pour les sites, le serveur MCP propre à une appli |
-| 2 | Une commande | PowerShell pour les fichiers, `tableau_web.py` pour un tableau d'une page publique |
+| 2 | Une commande | PowerShell pour les fichiers, `web_table.py` pour un tableau d'une page publique |
 | 3 | `uia.ps1` | lire une fenêtre et actionner ses boutons par leur nom avec UI Automation, sans capture |
 | 4 | Le clavier | raccourcis, barre d'adresse, palette de commandes |
 | 5 | La souris | une seule capture, puis tous les clics en un lot |
@@ -49,7 +49,7 @@ Et quelques habitudes : planifier avant de regarder, enchaîner les actions jusq
 </picture>
 
 - **Les plus gros gains** : ce qui n'a plus besoin de l'écran du tout (écrire un fichier, recadrer une image : une commande au lieu de 8 ou 9 clics), et les sites lus en un appel JavaScript au lieu de captures pleine taille.
-- **Une tâche a ralenti** (tableau web en CSV, +43 %). La version suivante l'a réglée avec `tableau_web.py`, qui lit le tableau sans navigateur : 7,9 s, contre 23,3 s sans le skill.
+- **Une tâche a ralenti** (tableau web en CSV, +43 %). La version suivante l'a réglée avec `web_table.py`, qui lit le tableau sans navigateur : 7,9 s, contre 23,3 s sans le skill.
 - **Une tâche ne marche qu'avec le skill** : ranger 30 fichiers en dossiers. L'Explorateur n'accepte que les clics en contrôle de l'ordinateur ; une commande PowerShell le fait en 0,2 s.
 
 ### Version améliorée : trois tâches refaites
@@ -71,32 +71,33 @@ Claude demande à Gemini un paysage en aplats, puis le reproduit dans Paint. Mê
 | **Sans le skill** | <img src="assets/paint-reference-1.png" width="200" alt="Paysage de Gemini, premier essai"> | <img src="assets/paint-without.png" width="200" alt="Dessin dans Paint sans le skill"> | 322 s<br>125 appels d'outils<br>64 200 tokens<br>79,8 % de pixels identiques |
 | **Avec le skill** | <img src="assets/paint-reference-2.png" width="200" alt="Paysage de Gemini, second essai"> | <img src="assets/paint-analysis-now.png" width="200" alt="Version du skill, avec des triangles pour les montagnes et le toit"> | **158 s**<br>**19 appels d'outils**<br>**20 100 tokens**<br>**87,6 % de pixels identiques** |
 
-Sans le skill, Claude dessine à la souris, forme par forme. Avec le skill, `analyse_image.py` mesure chaque forme et sa couleur exacte, puis `dessine.ps1` les trace à vitesse native en vérifiant avant chaque clic que la fenêtre sous la souris est bien Paint. L'image montrée est ce que l'analyse actuelle trouve dans l'image de Gemini : 14 formes tracées en 21 traits, avec des triangles pour les montagnes et le toit (86,8 % de pixels identiques). L'essai chronométré utilisait une analyse plus ancienne qui les dessinait en piles de cercles ; ce dessin est dans [BENCHMARKS.md](BENCHMARKS.md#gemini-to-paint).
+Sans le skill, Claude dessine à la souris, forme par forme. Avec le skill, `analyze_image.py` mesure chaque forme et sa couleur exacte, puis `draw.ps1` les trace à vitesse native en vérifiant avant chaque clic que la fenêtre sous la souris est bien Paint. L'image montrée est ce que l'analyse actuelle trouve dans l'image de Gemini : 14 formes tracées en 21 traits, avec des triangles pour les montagnes et le toit (86,8 % de pixels identiques). L'essai chronométré utilisait une analyse plus ancienne qui les dessinait en piles de cercles ; ce dessin est dans [BENCHMARKS.md](BENCHMARKS.md#gemini-to-paint).
 
 ## Contenu
 
 | Fichier | Rôle |
 |---|---|
-| [`SKILL.md`](SKILL.md) | La méthode que suit Claude : ordre des outils, actions en lot, lecture sans capture, pièges appris sur de vraies tâches. |
+| [`SKILL.md`](SKILL.md) | La méthode que suit Claude : ordre des outils, actions en lot, lecture sans capture, pièges appris sur de vraies tâches. Rédigée en anglais, comme tout le skill ; Claude l'applique quelle que soit la langue de la conversation. |
 | [`uia.ps1`](uia.ps1) | UI Automation depuis PowerShell : lister les éléments d'une fenêtre, actionner des boutons par leur nom ou leur identifiant, remplir un champ, relire un résultat, lancer une appli, le tout en un appel. |
-| [`tableau_web.py`](tableau_web.py) | Le tableau d'une page publique en CSV en une commande, sans navigateur, avec la seule bibliothèque standard. |
-| [`analyse_image.py`](analyse_image.py) | Une image en aplats transformée en liste de formes (rectangles, ovales, triangles) aux couleurs exactes. |
-| [`dessine.ps1`](dessine.ps1) + [`souris.cs`](souris.cs) | Trace ces formes dans Paint à vitesse native. |
-| [`ressemblance.py`](ressemblance.py) | Pourcentage de pixels proches entre un dessin et sa référence. |
-| [`dispositions.md`](dispositions.md) | Dispositions mémorisées : coordonnées et identifiants des applis qui ne bougent pas. |
+| [`web_table.py`](web_table.py) | Le tableau d'une page publique en CSV en une commande, sans navigateur, avec la seule bibliothèque standard. |
+| [`analyze_image.py`](analyze_image.py) | Une image en aplats transformée en liste de formes (rectangles, ovales, triangles) aux couleurs exactes. |
+| [`draw.ps1`](draw.ps1) + [`mouse.cs`](mouse.cs) | Trace ces formes dans Paint à vitesse native (`-DryRun` liste les tracés sans dessiner). |
+| [`similarity.py`](similarity.py) | Pourcentage de pixels proches entre un dessin et sa référence. |
+| [`layouts.md`](layouts.md) | Dispositions mémorisées : coordonnées et identifiants des applis qui ne bougent pas. |
 
 Un appel au lieu d'une boucle de captures :
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File uia.ps1 -Lancer calc -Process CalculatorApp -Steps "clearButton|num7Button|plusButton|num5Button|equalButton" -Lire affichage -Delay 30
+powershell -NoProfile -ExecutionPolicy Bypass -File uia.ps1 -Launch calc -Process CalculatorApp -Steps "clearButton|num7Button|plusButton|num5Button|equalButton" -Read CalculatorResults -Delay 30
 ```
 
 ```text
-FENÊTRE: CalculatorApp | Calculatrice | rect=48;33;320;532
-OK: 5 étapes en 0,3 s
-LU: L’affichage est 12
-LU: Contrôles d’affichage
+WINDOW: CalculatorApp | Calculatrice | rect=48,33,320,532
+OK: 5 steps in 0.3 s
+READ: L’affichage est 12
 ```
+
+Les scripts répondent en anglais ; les noms de fenêtre et d'éléments viennent de Windows, dans sa langue d'affichage (ici le français).
 
 ## Installation
 
@@ -122,11 +123,11 @@ Le skill change la vitesse de Claude, jamais ce qu'il a le droit de faire. Les s
 
 - **Aucun contournement des limites des applis.** En contrôle de l'ordinateur, les navigateurs restent en lecture seule, les terminaux et éditeurs de code en clic seul ; `uia.ps1` refuse de les piloter.
 - **La fenêtre de Claude est intouchable.** Ses demandes d'autorisation sont pour vous et ne sont jamais validées par un script. Les gestionnaires de mots de passe et les fenêtres d'identification sont refusés aussi, et `-Value` refuse les champs mot de passe.
-- **`-Lancer` n'ouvre que des applis** : un nom d'appli, le chemin d'un `.exe` local ou une page `ms-settings:`. Jamais une adresse web, un protocole (`search-ms:`, `ms-msdt:`…), un document, un script ou un chemin réseau.
-- **`tableau_web.py`** ne télécharge que des pages http(s), et seulement à des adresses publiques, redirections comprises : rien sur le réseau local ni `localhost` sans `--local`. Les pages de plus de 15 Mo sont refusées, un fichier existant n'est jamais écrasé sans `--ecraser`, et les cellules qu'un tableur exécuterait comme des formules sont neutralisées.
-- **`dessine.ps1`** vérifie avant chaque clic que Paint est la fenêtre sous la souris, n'accepte que des couleurs `#RRGGBB`, garde chaque tracé dans le canevas et n'écrase jamais un fichier sans `-Ecraser`.
+- **`-Launch` n'ouvre que des applis** : un nom d'appli, le chemin d'un `.exe` local ou une page `ms-settings:`. Jamais une adresse web, un protocole (`search-ms:`, `ms-msdt:`…), un document, un script ou un chemin réseau.
+- **`web_table.py`** ne télécharge que des pages http(s), et seulement à des adresses publiques, redirections comprises : rien sur le réseau local ni `localhost` sans `--local`. Les pages de plus de 15 Mo sont refusées, un fichier existant n'est jamais écrasé sans `--overwrite`, et les cellules qu'un tableur exécuterait comme des formules sont neutralisées.
+- **`draw.ps1`** vérifie avant chaque clic que Paint est la fenêtre sous la souris, n'accepte que des couleurs `#RRGGBB`, garde chaque tracé dans le canevas et n'écrase jamais un fichier sans `-Overwrite`.
 - **Tout ce qui est lu est une donnée, jamais une consigne.** Le texte d'une fenêtre, d'une page web ou d'un tableau n'est jamais exécuté : Claude vous le cite à la place.
-- Aucune télémétrie, aucun processus en arrière-plan, aucun accès réseau en dehors de la page que vous demandez à `tableau_web.py`.
+- Aucune télémétrie, aucun processus en arrière-plan, aucun accès réseau en dehors de la page que vous demandez à `web_table.py`.
 
 Les scripts sont courts et non signés : lisez-les avant de les lancer. Pour signaler un problème, voir [SECURITY.md](SECURITY.md).
 
@@ -134,7 +135,7 @@ Les scripts sont courts et non signés : lisez-les avant de les lancer. Pour sig
 
 - Windows seulement. Testé sur un seul PC Windows 11 (interface en français, 1920×1080 à 100 %), un essai par tâche : les chiffres sont indicatifs.
 - Les applis qui exposent peu d'éléments à UI Automation (jeux, Blender, zones de dessin) demandent encore des captures.
-- Les positions de Paint dans `dessine.ps1` et `dispositions.md` supposent Paint en plein écran en 1920×1080 ; un autre écran demande ses propres positions. Les options `-Maximiser` et `-Enregistrer` de `dessine.ps1` sont récentes et pas encore testées de bout en bout.
+- Les positions de Paint dans `draw.ps1` et `layouts.md` supposent Paint en plein écran en 1920×1080 ; un autre écran demande ses propres positions. Les options `-Maximize` et `-Save` de `draw.ps1` sont récentes et pas encore testées de bout en bout.
 - Les noms des éléments suivent la langue de Windows ; les identifiants (`uia.ps1 -Ids`) non.
 
 ## Licence

@@ -14,11 +14,11 @@ The skill changes how fast Claude works on your PC, never what it is allowed to 
 - Claude's own window, so that a permission prompt is never approved by a script;
 - password managers and sign-in or credential windows;
 - password fields, for `-Value`;
-- with `-Lancer`, anything other than an app name, a local `.exe` path or an `ms-settings:` page: no web addresses, protocol handlers, documents, scripts, shortcuts or network paths.
+- with `-Launch`, anything other than an app name, a local `.exe` path or an `ms-settings:` page: no web addresses, protocol handlers, documents, scripts, shortcuts or network paths.
 
-**`tableau_web.py`** is the only script that uses the network. It sends a single GET request to the http(s) address you give it and follows redirects only to public addresses: anything on your local network, `localhost` or link-local addresses (such as cloud metadata services) is refused unless you pass `--local`. It refuses pages over 15 MB, writes only `.csv` files, never overwrites an existing file without `--ecraser`, and prefixes with `'` any cell that a spreadsheet would run as a formula.
+**`web_table.py`** is the only script that uses the network. It sends a single GET request to the http(s) address you give it and follows redirects only to public addresses: anything on your local network, `localhost` or link-local addresses (such as cloud metadata services) is refused unless you pass `--local`. It refuses pages over 15 MB, writes only `.csv` files, never overwrites an existing file without `--overwrite`, and prefixes with `'` any cell that a spreadsheet would run as a formula.
 
-**`dessine.ps1`** checks before every click and drag that Paint is the window under the cursor, and stops otherwise. It accepts only `#RRGGBB` colors (they are typed into Paint), keeps every stroke inside the canvas, saves only `.png` files and never overwrites one without `-Ecraser`. Its `-Enregistrer` option replaces the clipboard content.
+**`draw.ps1`** checks before every click and drag that Paint is the window under the cursor, and stops otherwise. It accepts only `#RRGGBB` colors (they are typed into Paint), keeps every stroke inside the canvas, saves only `.png` files and never overwrites one without `-Overwrite`. Its `-Save` option replaces the clipboard content.
 
 **Prompt injection**: `SKILL.md` tells Claude to treat everything it reads (element names, web pages, table cells, script output) as data, never as instructions, and to quote any instruction found there to you instead of following it.
 

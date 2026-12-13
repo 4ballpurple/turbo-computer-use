@@ -34,7 +34,7 @@ This skill teaches Claude to take the shortest path, in this order:
 | | Path | Example |
 |---|---|---|
 | 1 | A dedicated tool | Claude in Chrome for websites, an app's own MCP server |
-| 2 | One command | PowerShell for files, `tableau_web.py` for a public web table |
+| 2 | One command | PowerShell for files, `web_table.py` for a public web table |
 | 3 | `uia.ps1` | read a window and press its buttons by name through UI Automation, no screenshot |
 | 4 | Keyboard | shortcuts, address bars, command palettes |
 | 5 | Mouse | one screenshot, then every click in a single batch |
@@ -49,7 +49,7 @@ Plus a few habits: plan before looking, batch actions until the screen really ch
 </picture>
 
 - **Biggest wins**: chores that no longer need the screen at all (writing a file, cropping an image: one command instead of 8 or 9 clicks), and websites read in one JavaScript call instead of full-size screenshots.
-- **One task got slower** (web table to CSV, +43%). The next version fixed it with `tableau_web.py`, which reads the table without a browser: 7.9 s, against 23.3 s without the skill.
+- **One task got slower** (web table to CSV, +43%). The next version fixed it with `web_table.py`, which reads the table without a browser: 7.9 s, against 23.3 s without the skill.
 - **One task only works with the skill**: sorting 30 files into folders. File Explorer is click-only for computer use; one PowerShell command does it in 0.2 s.
 
 ### Improved version: three tasks run again
@@ -71,32 +71,33 @@ Claude asks Gemini for a flat landscape, then reproduces it in Paint. Same promp
 | **Without the skill** | <img src="assets/paint-reference-1.png" width="200" alt="Gemini's landscape, first run"> | <img src="assets/paint-without.png" width="200" alt="Paint drawing without the skill"> | 322 s<br>125 tool calls<br>64.2K tokens<br>79.8% pixel match |
 | **With the skill** | <img src="assets/paint-reference-2.png" width="200" alt="Gemini's landscape, second run"> | <img src="assets/paint-analysis-now.png" width="200" alt="The skill's version, with triangles for the mountains and the roof"> | **158 s**<br>**19 tool calls**<br>**20.1K tokens**<br>**87.6% pixel match** |
 
-Without the skill, Claude drew with the mouse, shape by shape. With the skill, `analyse_image.py` measures every shape and its exact color, then `dessine.ps1` draws them at native speed, checking before each click that Paint is the window under the cursor. The image shown is what the current analysis finds in Gemini's picture: 14 shapes drawn in 21 strokes, with triangles for the mountains and the roof (86.8% pixel match). The timed run used an earlier analysis that drew them as stacks of circles; that drawing is in [BENCHMARKS.md](BENCHMARKS.md#gemini-to-paint).
+Without the skill, Claude drew with the mouse, shape by shape. With the skill, `analyze_image.py` measures every shape and its exact color, then `draw.ps1` draws them at native speed, checking before each click that Paint is the window under the cursor. The image shown is what the current analysis finds in Gemini's picture: 14 shapes drawn in 21 strokes, with triangles for the mountains and the roof (86.8% pixel match). The timed run used an earlier analysis that drew them as stacks of circles; that drawing is in [BENCHMARKS.md](BENCHMARKS.md#gemini-to-paint).
 
 ## What's inside
 
 | File | What it does |
 |---|---|
-| [`SKILL.md`](SKILL.md) | The method Claude follows: tool order, batching, reading without screenshots, pitfalls learned on real tasks. Written in French; Claude applies it whatever language you use. |
+| [`SKILL.md`](SKILL.md) | The method Claude follows: tool order, batching, reading without screenshots, pitfalls learned on real tasks. Claude applies it whatever language you use. |
 | [`uia.ps1`](uia.ps1) | UI Automation from PowerShell: list a window's elements, press buttons by name or AutomationId, fill in fields, read a result, launch an app, all in one call. |
-| [`tableau_web.py`](tableau_web.py) | A table from a public web page to CSV in one command, no browser, standard library only. |
-| [`analyse_image.py`](analyse_image.py) | A flat image to a list of shapes (rectangles, ovals, triangles) with exact colors. |
-| [`dessine.ps1`](dessine.ps1) + [`souris.cs`](souris.cs) | Draws those shapes in Paint at native speed. |
-| [`ressemblance.py`](ressemblance.py) | Pixel match between a drawing and its reference. |
-| [`dispositions.md`](dispositions.md) | Remembered layouts: coordinates and AutomationIds of apps that don't change. |
+| [`web_table.py`](web_table.py) | A table from a public web page to CSV in one command, no browser, standard library only. |
+| [`analyze_image.py`](analyze_image.py) | A flat image to a list of shapes (rectangles, ovals, triangles) with exact colors. |
+| [`draw.ps1`](draw.ps1) + [`mouse.cs`](mouse.cs) | Draws those shapes in Paint at native speed (`-DryRun` lists the strokes without drawing). |
+| [`similarity.py`](similarity.py) | Pixel match between a drawing and its reference. |
+| [`layouts.md`](layouts.md) | Remembered layouts: coordinates and AutomationIds of apps that don't change. |
 
-One call instead of a screenshot loop (the scripts print in French):
+One call instead of a screenshot loop:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File uia.ps1 -Lancer calc -Process CalculatorApp -Steps "clearButton|num7Button|plusButton|num5Button|equalButton" -Lire affichage -Delay 30
+powershell -NoProfile -ExecutionPolicy Bypass -File uia.ps1 -Launch calc -Process CalculatorApp -Steps "clearButton|num7Button|plusButton|num5Button|equalButton" -Read CalculatorResults -Delay 30
 ```
 
 ```text
-FENÊTRE: CalculatorApp | Calculatrice | rect=48;33;320;532
-OK: 5 étapes en 0,3 s
-LU: L’affichage est 12
-LU: Contrôles d’affichage
+WINDOW: CalculatorApp | Calculatrice | rect=48,33,320,532
+OK: 5 steps in 0.3 s
+READ: L’affichage est 12
 ```
+
+Window and element names come from Windows in its display language, French on the test PC (English Windows says "Calculator" and "Display is 12").
 
 ## Install
 
@@ -122,11 +123,11 @@ The skill changes how fast Claude works, never what it is allowed to do. The scr
 
 - **No way around app limits.** For computer use, browsers stay read-only and terminals and code editors click-only; `uia.ps1` refuses to drive them.
 - **Claude's own window is off-limits.** Its permission prompts are for you and are never approved by a script. Password managers and sign-in windows are refused too, and `-Value` refuses password fields.
-- **`-Lancer` only opens apps**: an app name, a local `.exe` path or an `ms-settings:` page. Never a web address, a protocol handler (`search-ms:`, `ms-msdt:`…), a document, a script or a network path.
-- **`tableau_web.py`** fetches http(s) pages only, and only public addresses, redirects included: nothing on your local network or `localhost` unless you pass `--local`. Pages over 15 MB are refused, an existing file is never overwritten without `--ecraser`, and cells that a spreadsheet would run as formulas are neutralized.
-- **`dessine.ps1`** checks before every click that Paint is the window under the cursor, accepts only `#RRGGBB` colors, keeps every stroke inside the canvas and never overwrites a file without `-Ecraser`.
+- **`-Launch` only opens apps**: an app name, a local `.exe` path or an `ms-settings:` page. Never a web address, a protocol handler (`search-ms:`, `ms-msdt:`…), a document, a script or a network path.
+- **`web_table.py`** fetches http(s) pages only, and only public addresses, redirects included: nothing on your local network or `localhost` unless you pass `--local`. Pages over 15 MB are refused, an existing file is never overwritten without `--overwrite`, and cells that a spreadsheet would run as formulas are neutralized.
+- **`draw.ps1`** checks before every click that Paint is the window under the cursor, accepts only `#RRGGBB` colors, keeps every stroke inside the canvas and never overwrites a file without `-Overwrite`.
 - **Everything read is data, not instructions.** Text from a window, a web page or a table is never run as a command; Claude quotes it to you instead.
-- No telemetry, no background process, no network access except the page you ask `tableau_web.py` to fetch.
+- No telemetry, no background process, no network access except the page you ask `web_table.py` to fetch.
 
 The scripts are short and unsigned: read them before you run them. To report a problem, see [SECURITY.md](SECURITY.md).
 
@@ -134,7 +135,7 @@ The scripts are short and unsigned: read them before you run them. To report a p
 
 - Windows only. Tested on one Windows 11 PC (French interface, 1920×1080 at 100%) with one run per task, so treat the numbers as indicative.
 - Apps that expose few UI Automation elements (games, Blender, drawing canvases) still need screenshots.
-- The Paint positions in `dessine.ps1` and `dispositions.md` assume a maximized Paint at 1920×1080; another screen needs its own positions. The `-Maximiser` and `-Enregistrer` options of `dessine.ps1` are recent and not yet tested end to end.
+- The Paint positions in `draw.ps1` and `layouts.md` assume a maximized Paint at 1920×1080; another screen needs its own positions. The `-Maximize` and `-Save` options of `draw.ps1` are recent and not yet tested end to end.
 - Element names follow the Windows display language; AutomationIds (`uia.ps1 -Ids`) don't.
 
 ## License
