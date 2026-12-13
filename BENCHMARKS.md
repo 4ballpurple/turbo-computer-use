@@ -70,6 +70,15 @@ Claude asks Gemini for a flat image, then reproduces it in Paint.
 | Simple drawing | 198 s · 78 tool calls · 19 full-size screenshots · 2 errors | **90 s · 4 tool calls · 3 reduced screenshots · 0 errors** |
 | Landscape (mountains, house, tree, lake, sun, clouds) | 322 s · 125 tool calls · 64,200 tokens · 79.8% pixel match | **158 s · 19 tool calls · 20,100 tokens · 87.6% pixel match** |
 
+The timed landscape run used an earlier shape analysis that missed triangles: the mountains and the roof came out as stacks of circles (152 strokes). The current analysis of the same image finds 14 shapes, drawn in 21 strokes, with triangles; it has not been timed yet.
+
+| Timed run with the skill (earlier analysis) | Current analysis of the same image (preview) |
+|:---:|:---:|
+| <img src="assets/paint-with.png" width="220" alt="Drawing of the timed run, mountains and roof as stacks of circles"> | <img src="assets/paint-analysis-now.png" width="220" alt="Current analysis, triangles for the mountains and the roof"> |
+| 152 strokes · 87.6% pixel match | 21 strokes · 86.8% pixel match |
+
+Pixel match barely moves because the circles covered about the same area; what changed is the shapes.
+
 Drawing alone, once `analyse_image.py` and `dessine.ps1` existed: 9 strokes in 8.4 s for 91.6% pixel match, against 52 actions and about 40 s by eye for 86%.
 
 Pixel match is measured by `ressemblance.py`: the share of pixels whose color is close to the reference (RGB distance under 50), on the same square crop of both images.

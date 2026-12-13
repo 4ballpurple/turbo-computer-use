@@ -66,14 +66,12 @@ La comparaison de prix a ralenti parce que son extrait JavaScript de lecture des
 
 Claude demande à Gemini un paysage en aplats, puis le reproduit dans Paint. Même demande pour les deux essais, donc les deux images de Gemini diffèrent un peu.
 
-| | Image de Gemini | Dessinée dans Paint par Claude | |
+| | Image de Gemini | Version de Claude | |
 |---|:---:|:---:|---|
 | **Sans le skill** | <img src="assets/paint-reference-1.png" width="200" alt="Paysage de Gemini, premier essai"> | <img src="assets/paint-without.png" width="200" alt="Dessin dans Paint sans le skill"> | 322 s<br>125 appels d'outils<br>64 200 tokens<br>79,8 % de pixels identiques |
-| **Avec le skill** | <img src="assets/paint-reference-2.png" width="200" alt="Paysage de Gemini, second essai"> | <img src="assets/paint-with.png" width="200" alt="Dessin dans Paint avec le skill"> | **158 s**<br>**19 appels d'outils**<br>**20 100 tokens**<br>**87,6 % de pixels identiques** |
+| **Avec le skill** | <img src="assets/paint-reference-2.png" width="200" alt="Paysage de Gemini, second essai"> | <img src="assets/paint-analysis-now.png" width="200" alt="Version du skill, avec des triangles pour les montagnes et le toit"> | **158 s**<br>**19 appels d'outils**<br>**20 100 tokens**<br>**87,6 % de pixels identiques** |
 
-Avec le skill, `analyse_image.py` mesure chaque forme et sa couleur exacte, puis `dessine.ps1` les trace à vitesse native en vérifiant avant chaque clic que la fenêtre sous la souris est bien Paint. Dans cet essai, les montagnes et le toit sortaient encore en piles de cercles. L'analyse reconnaît maintenant les triangles : la même image donne 21 tracés au lieu de 152.
-
-<p align="center"><img src="assets/paint-analysis-now.png" width="200" alt="Formes trouvées par l'analyse actuelle, avec des triangles pour les montagnes et le toit"><br><sub>Formes trouvées par l'analyse actuelle (aperçu)</sub></p>
+Sans le skill, Claude dessine à la souris, forme par forme. Avec le skill, `analyse_image.py` mesure chaque forme et sa couleur exacte, puis `dessine.ps1` les trace à vitesse native en vérifiant avant chaque clic que la fenêtre sous la souris est bien Paint. L'image montrée est ce que l'analyse actuelle trouve dans l'image de Gemini : 14 formes tracées en 21 traits, avec des triangles pour les montagnes et le toit (86,8 % de pixels identiques). L'essai chronométré utilisait une analyse plus ancienne qui les dessinait en piles de cercles ; ce dessin est dans [BENCHMARKS.md](BENCHMARKS.md#gemini-to-paint).
 
 ## Contenu
 

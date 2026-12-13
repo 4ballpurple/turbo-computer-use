@@ -66,14 +66,12 @@ The price comparison got slower because its JavaScript price reader was fixed th
 
 Claude asks Gemini for a flat landscape, then reproduces it in Paint. Same prompt for both runs, so Gemini's two images differ slightly.
 
-| | Gemini's image | Drawn in Paint by Claude | |
+| | Gemini's image | Claude's version | |
 |---|:---:|:---:|---|
 | **Without the skill** | <img src="assets/paint-reference-1.png" width="200" alt="Gemini's landscape, first run"> | <img src="assets/paint-without.png" width="200" alt="Paint drawing without the skill"> | 322 s<br>125 tool calls<br>64.2K tokens<br>79.8% pixel match |
-| **With the skill** | <img src="assets/paint-reference-2.png" width="200" alt="Gemini's landscape, second run"> | <img src="assets/paint-with.png" width="200" alt="Paint drawing with the skill"> | **158 s**<br>**19 tool calls**<br>**20.1K tokens**<br>**87.6% pixel match** |
+| **With the skill** | <img src="assets/paint-reference-2.png" width="200" alt="Gemini's landscape, second run"> | <img src="assets/paint-analysis-now.png" width="200" alt="The skill's version, with triangles for the mountains and the roof"> | **158 s**<br>**19 tool calls**<br>**20.1K tokens**<br>**87.6% pixel match** |
 
-With the skill, `analyse_image.py` measures every shape and its exact color, then `dessine.ps1` draws them at native speed, checking before each click that Paint is the window under the cursor. In that run the mountains and the roof still came out as stacks of circles. The analysis now detects triangles: the same image gives 21 strokes instead of 152.
-
-<p align="center"><img src="assets/paint-analysis-now.png" width="200" alt="Shapes found by the current analysis, with triangles for the mountains and the roof"><br><sub>Shapes found by the current analysis (preview)</sub></p>
+Without the skill, Claude drew with the mouse, shape by shape. With the skill, `analyse_image.py` measures every shape and its exact color, then `dessine.ps1` draws them at native speed, checking before each click that Paint is the window under the cursor. The image shown is what the current analysis finds in Gemini's picture: 14 shapes drawn in 21 strokes, with triangles for the mountains and the roof (86.8% pixel match). The timed run used an earlier analysis that drew them as stacks of circles; that drawing is in [BENCHMARKS.md](BENCHMARKS.md#gemini-to-paint).
 
 ## What's inside
 
