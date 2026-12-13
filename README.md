@@ -25,6 +25,10 @@
 
 <sub>The same 10 everyday tasks, done by Claude once without and once with the skill on Windows 11. Details in <a href="BENCHMARKS.md">BENCHMARKS.md</a>.</sub>
 
+<p align="center"><img src="assets/demo-calculator.gif" width="800" alt="Real-time recording: one uia.ps1 call presses 18 Calculator buttons by their ids and reads the result back, with no mouse and no screenshot"></p>
+
+<sub>Real time, not sped up: one command presses 18 buttons in Windows Calculator by their ids, then reads the result back. No mouse, no screenshot.</sub>
+
 ## Why
 
 Out of the box, computer use works like someone with a camera: take a screenshot, look, click, take another screenshot. Every screenshot costs seconds and thousands of tokens. Yet Windows can simply *tell* Claude what is in a window, a web page can hand over its data in one call, and most file chores are a single command.
@@ -107,7 +111,7 @@ You need Windows 10 or 11, Windows PowerShell 5.1 (built in), Python 3.8 or late
 git clone https://github.com/4ballpurple/turbo-computer-use "$env:USERPROFILE\.claude\skills\turbo-computer-use"
 ```
 
-Keep that folder name: `SKILL.md` calls its scripts from `%USERPROFILE%\.claude\skills\turbo-computer-use`. The Paint demo also needs `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
+Any folder name works: `SKILL.md` finds its scripts in its own folder. The Paint demo also needs `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
 
 Then ask Claude to do something on your PC, for example "open the calculator and compute…", "get this Wikipedia table as a CSV" or "what's the weather tomorrow?". The skill loads by itself.
 

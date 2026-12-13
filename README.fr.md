@@ -20,10 +20,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-fr-dark.svg">
-  <img alt="Avec le skill : 2,3 fois plus rapide (564 s au lieu de 241 s), 2,8 fois moins de tokens, 2,7 fois moins d'appels d'outils, 4 captures d'écran au lieu de 39" src="assets/stats-fr-light.svg">
+  <img alt="Avec le skill : 2,3 fois plus rapide (241 s au lieu de 564 s), 2,8 fois moins de tokens, 2,7 fois moins d'appels d'outils, 4 captures d'écran au lieu de 39" src="assets/stats-fr-light.svg">
 </picture>
 
 <sub>Les 10 mêmes tâches du quotidien, faites par Claude une fois sans et une fois avec le skill, sous Windows 11. Détails dans <a href="BENCHMARKS.md">BENCHMARKS.md</a> (en anglais).</sub>
+
+<p align="center"><img src="assets/demo-calculator.gif" width="800" alt="Enregistrement en temps réel : un seul appel à uia.ps1 appuie sur 18 touches de la Calculatrice par leur identifiant et relit le résultat, sans souris ni capture d'écran"></p>
+
+<sub>En temps réel, sans accélération : une seule commande appuie sur 18 touches de la Calculatrice par leur identifiant, puis relit le résultat. Ni souris, ni capture d'écran.</sub>
 
 ## Pourquoi
 
@@ -107,7 +111,7 @@ Il faut Windows 10 ou 11, Windows PowerShell 5.1 (fourni avec Windows), Python 3
 git clone https://github.com/4ballpurple/turbo-computer-use "$env:USERPROFILE\.claude\skills\turbo-computer-use"
 ```
 
-Garder ce nom de dossier : `SKILL.md` appelle ses scripts depuis `%USERPROFILE%\.claude\skills\turbo-computer-use`. La démo Paint demande aussi `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
+Le nom du dossier est libre : `SKILL.md` trouve ses scripts dans son propre dossier. La démo Paint demande aussi `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
 
 Ensuite, demander à Claude une tâche sur le PC, par exemple « ouvre la calculatrice et calcule… », « récupère ce tableau Wikipédia en CSV » ou « quel temps fera-t-il demain ? ». Le skill se charge tout seul.
 
