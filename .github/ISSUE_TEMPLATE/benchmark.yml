@@ -1,0 +1,33 @@
+name: Share your numbers
+description: Ran tasks with and without the skill? Post the timings from your PC.
+title: "Benchmark: "
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for measuring. Numbers from other PCs, languages and screens keep the benchmarks honest: the reference runs come from a single Windows 11 PC in French. [BENCHMARKS.md](https://github.com/4ballpurple/turbo-computer-use/blob/main/BENCHMARKS.md) explains how they were done.
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: Windows version and display language, screen resolution and scaling, Claude Code version and model.
+      placeholder: Windows 11 24H2, English, 2560x1440 at 125%, Claude Code 2.1.x, Opus
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: For each task, the time without and with the skill. Tool calls, tokens and screenshots too, if you have them.
+      placeholder: |
+        | Task | Without | With |
+        |---|---|---|
+        | Chained calculation in Calculator | 70 s | 10 s |
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that went wrong, or that surprised you.

@@ -107,19 +107,29 @@ Les scripts répondent en anglais ; les noms de fenêtre et d'éléments viennen
 
 Il faut Windows 10 ou 11, Windows PowerShell 5.1 (fourni avec Windows), Python 3.8 ou plus récent pour les outils en Python, et Claude Code (dans un terminal ou dans l'onglet Code de l'appli de bureau Claude) avec le contrôle de l'ordinateur et/ou Claude in Chrome.
 
+**En plugin**, dans Claude Code 2.1.275 ou plus récent :
+
+```text
+/plugin install turbo-computer-use --marketplace 4ballpurple/turbo-computer-use
+```
+
+**Ou en simple skill**, avec git :
+
 ```powershell
 git clone https://github.com/4ballpurple/turbo-computer-use "$env:USERPROFILE\.claude\skills\turbo-computer-use"
 ```
 
-Le nom du dossier est libre : `SKILL.md` trouve ses scripts dans son propre dossier. La démo Paint demande aussi `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
+Choisir l'une des deux méthodes, pas les deux. Avec git, le nom du dossier est libre : `SKILL.md` trouve ses scripts dans son propre dossier. La démo Paint demande aussi `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
 
 Ensuite, demander à Claude une tâche sur le PC, par exemple « ouvre la calculatrice et calcule… », « récupère ce tableau Wikipédia en CSV » ou « quel temps fera-t-il demain ? ». Le skill se charge tout seul.
 
-Pour le mettre à jour :
+Pour le mettre à jour : le plugin avec `claude plugin update turbo-computer-use@turbo-computer-use` (ou tout seul une fois la mise à jour automatique activée pour sa marketplace), le clone avec :
 
 ```powershell
 git -C "$env:USERPROFILE\.claude\skills\turbo-computer-use" pull
 ```
+
+**Partager ses mesures.** Les chiffres viennent d'un seul PC. Des mesures faites ailleurs (autre langue, autre écran, autre configuration) les rendent plus fiables : [les publier ici](https://github.com/4ballpurple/turbo-computer-use/issues/new?template=benchmark.yml).
 
 ## Sécurité
 

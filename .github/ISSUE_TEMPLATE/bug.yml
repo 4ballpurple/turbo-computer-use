@@ -1,0 +1,18 @@
+name: Bug report
+description: A script or a rule in SKILL.md did something wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The task or the command, what you expected, and what happened instead. Paste the script's output if there is one.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: Windows version and display language, screen resolution and scaling, Claude Code version.
+    validations:
+      required: true

@@ -1,0 +1,25 @@
+{
+  "name": "turbo-computer-use",
+  "owner": {
+    "name": "4ballpurple"
+  },
+  "metadata": {
+    "description": "Fast computer use on Windows for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "turbo-computer-use",
+      "description": "Makes computer use on Windows about twice as fast: UI Automation instead of screenshots, batched actions, one-call page readers for Claude in Chrome.",
+      "source": "./",
+      "strict": false,
+      "author": {
+        "name": "4ballpurple"
+      },
+      "homepage": "https://github.com/4ballpurple/turbo-computer-use",
+      "repository": "https://github.com/4ballpurple/turbo-computer-use",
+      "license": "MIT",
+      "keywords": ["computer-use", "windows", "ui-automation", "claude-in-chrome", "automation"],
+      "skills": ["./"]
+    }
+  ]
+}

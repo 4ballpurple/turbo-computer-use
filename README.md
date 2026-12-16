@@ -107,19 +107,29 @@ Window and element names come from Windows in its display language, French on th
 
 You need Windows 10 or 11, Windows PowerShell 5.1 (built in), Python 3.8 or later for the Python tools, and Claude Code (in a terminal or in the Code tab of the Claude desktop app) with computer use and/or Claude in Chrome.
 
+**As a plugin**, in Claude Code 2.1.275 or later:
+
+```text
+/plugin install turbo-computer-use --marketplace 4ballpurple/turbo-computer-use
+```
+
+**Or as a plain skill**, with git:
+
 ```powershell
 git clone https://github.com/4ballpurple/turbo-computer-use "$env:USERPROFILE\.claude\skills\turbo-computer-use"
 ```
 
-Any folder name works: `SKILL.md` finds its scripts in its own folder. The Paint demo also needs `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
+Use one of the two, not both. With git, any folder name works: `SKILL.md` finds its scripts in its own folder. The Paint demo also needs `pip install -r requirements.txt` (NumPy, Pillow, SciPy).
 
 Then ask Claude to do something on your PC, for example "open the calculator and compute…", "get this Wikipedia table as a CSV" or "what's the weather tomorrow?". The skill loads by itself.
 
-To update it:
+To update it: the plugin with `claude plugin update turbo-computer-use@turbo-computer-use` (or by itself once auto-update is on for its marketplace), the clone with:
 
 ```powershell
 git -C "$env:USERPROFILE\.claude\skills\turbo-computer-use" pull
 ```
+
+**Share your numbers.** The benchmarks come from a single PC. Timings from other languages, screens and setups make them more reliable: [post yours here](https://github.com/4ballpurple/turbo-computer-use/issues/new?template=benchmark.yml).
 
 ## Safety
 
